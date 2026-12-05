@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="242" pageHeight="153" orientation="Landscape" columnWidth="226" leftMargin="8" rightMargin="8" topMargin="8" bottomMargin="8" uuid="e3c6ed74-af52-4ba0-87d6-078c6118f7f6">
+	<property name="ireport.zoom" value="4.177248169415665"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<style name="Text Body"/>
+	<parameter name="nis" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+     siswa.`nis` AS siswa_nis,
+     siswa.`nama` AS siswa_nama,
+     siswa.`jkel` AS siswa_jkel,
+     siswa.`jurusan` AS siswa_jurusan,
+     siswa.`kelas` AS siswa_kelas,
+     siswa.`no_tlp` AS siswa_no_tlp
+FROM
+     `siswa` siswa
+
+WHERE siswa.`nis`=$P{nis}]]>
+	</queryString>
+	<field name="siswa_nis" class="java.lang.String"/>
+	<field name="siswa_nama" class="java.lang.String"/>
+	<field name="siswa_jkel" class="java.lang.String"/>
+	<field name="siswa_jurusan" class="java.lang.String"/>
+	<field name="siswa_kelas" class="java.lang.String"/>
+	<field name="siswa_no_tlp" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="46" splitType="Stretch">
+			<staticText>
+				<reportElement style="Title" x="2" y="11" width="224" height="13" uuid="9aef5e46-29c9-4dc7-8fbc-2e325e4135f4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[SMP SEJAHTERA 2 CILEUNGSI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Title" x="0" y="0" width="225" height="11" uuid="f1ad4f3b-8b16-4c3e-9b2f-337a0193ff52"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[KARTU ANGGOTA PERPUSTAKAAN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Title" x="2" y="24" width="224" height="11" uuid="00f5dc9d-148b-4331-b2f7-953f5ad4a0b6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Jl. Raya Cileungsi/Samping Pasar Baru Cileungsi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="35" width="226" height="11" uuid="28566842-5cd6-4c27-8c4f-3a12e775cc37"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[__________________________________________________________]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="91" splitType="Stretch">
+			<staticText>
+				<reportElement style="Column header" x="98" y="15" width="41" height="10" forecolor="#736343" uuid="6c46c043-a8a5-4839-a6ce-c89574424a8e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[NIS]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="Detail" x="150" y="15" width="74" height="10" uuid="c4c9dcce-aafb-4e81-9a68-154e9feebba5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siswa_nis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="98" y="25" width="41" height="10" forecolor="#736343" uuid="c5fbd2b3-bee1-48b7-9325-b74c13c6a98b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Nama]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="Detail" x="149" y="25" width="75" height="10" uuid="451d0b72-bcc2-49b5-9169-13cdd982b230"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siswa_nama}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="98" y="35" width="41" height="10" forecolor="#736343" uuid="50dfecd5-0581-4ae3-8d96-5bf8b9cde1e5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Jenis Kelamin]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="98" y="44" width="41" height="10" forecolor="#736343" uuid="fc8126a1-8236-4bea-9fb5-6b330e0ed3a8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Jurusan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="98" y="54" width="41" height="10" forecolor="#736343" uuid="33162a86-4c96-4af3-b6d3-6da0a4f8a1f8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Kelas]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="Detail" x="149" y="35" width="75" height="10" uuid="6cfb384a-bc07-4272-bd48-e95e051ab039"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siswa_jkel}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="Detail" x="149" y="44" width="75" height="10" uuid="f7774373-ba26-4a29-a177-3ae6512b98f1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siswa_jurusan}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="98" y="64" width="41" height="10" forecolor="#736343" uuid="5670cd03-afb6-4c89-be0e-a1bbe615cedb"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Nomor Telepon]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="Detail" x="149" y="64" width="75" height="10" uuid="f17eb0b3-52a6-42ac-920c-5988b7788b00"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siswa_no_tlp}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="Detail" x="149" y="54" width="75" height="11" uuid="a6ccb885-f843-4aea-8a4f-907376c44e7e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siswa_kelas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="139" y="25" width="10" height="10" forecolor="#736343" uuid="fbdbf727-7afa-4335-a4eb-9a04200b936f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="139" y="35" width="10" height="10" forecolor="#736343" uuid="225ecb13-33ac-47d2-b53b-3e6ae7c3d47f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="139" y="44" width="10" height="10" forecolor="#736343" uuid="a662fa61-dfa9-40bf-9339-d4bb6cbb8222"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="139" y="54" width="10" height="10" forecolor="#736343" uuid="a291c528-8e9e-436b-b7d5-85c1e3dcade3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="139" y="64" width="10" height="10" forecolor="#736343" uuid="5690963c-c124-4971-8f43-636afa475a10"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="149" y="35" width="10" height="10" forecolor="#736343" uuid="9f43b529-6c23-49c0-9f01-ee79b36e5d6b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="139" y="15" width="10" height="10" forecolor="#736343" uuid="f94eea7e-664f-4922-9699-39cc6be80824"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
